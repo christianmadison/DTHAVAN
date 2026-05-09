@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAVN — Workforce Platform for Employers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0D0F14;
+  --navy-2: #111318;
+  --navy-3: #151820;
+  --navy-4: #1A1E2A;
+  --navy-5: #1E2330;
+  --amber: #E8A020;
+  --amber-dim: #2A1A05;
+  --amber-border: #3A2510;
+  --teal: #1D9E75;
+  --teal-light: #2ECC8A;
+  --teal-dim: #0D2318;
+  --teal-border: #1A4030;
+  --red: #E24B4A;
+  --red-dim: #2A0D0D;
+  --purple: #7F77DD;
+  --text-primary: #E2E8F0;
+  --text-secondary: #8896AA;
+  --text-muted: #4A5568;
+  --border: #1E2330;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,15,20,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 60px;
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--amber); letter-spacing: -0.5px; }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text-primary); }
+.nav-cta { background: var(--amber); color: var(--navy); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 13px; padding: 8px 20px; border-radius: 6px; border: none; cursor: pointer; transition: opacity 0.2s; }
+.nav-cta:hover { opacity: 0.88; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 5% 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(29,158,117,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,160,32,0.04) 0%, transparent 60%);
+}
+.hero-grid-lines {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.3;
+}
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-dim); border: 0.5px solid var(--teal-border);
+  border-radius: 999px; padding: 5px 14px;
+  font-size: 12px; color: var(--teal-light); font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+.hero h1 {
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 span { color: var(--amber); }
+.hero-sub {
+  font-size: 18px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.65; max-width: 520px; margin-bottom: 40px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-actions { display: flex; gap: 14px; align-items: center; animation: fadeUp 0.6s 0.3s ease both; }
+.btn-primary {
+  background: var(--amber); color: var(--navy);
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+  padding: 14px 28px; border-radius: 8px; border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent; color: var(--text-secondary);
+  font-size: 14px; padding: 14px 24px; border-radius: 8px;
+  border: 0.5px solid var(--border); cursor: pointer; transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--text-muted); color: var(--text-primary); }
+.hero-price {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  z-index: 1; text-align: right;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.hero-price-amt { font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; color: var(--amber); line-height: 1; }
+.hero-price-label { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+.hero-price-note { font-size: 12px; color: var(--text-muted); margin-top: 4px; opacity: 0.7; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* METRICS STRIP */
+.metrics-strip {
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 5%;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.metric-item {
+  padding: 28px 24px;
+  border-right: 0.5px solid var(--border);
+}
+.metric-item:last-child { border-right: none; }
+.metric-val { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--text-primary); line-height: 1; margin-bottom: 6px; }
+.metric-val.amber { color: var(--amber); }
+.metric-val.teal { color: var(--teal-light); }
+.metric-label { font-size: 13px; color: var(--text-muted); }
+
+/* SECTION SHARED */
+section { padding: 80px 5%; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 500; color: var(--teal-light);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px;
+}
+.section-title { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+.section-sub { font-size: 16px; color: var(--text-secondary); max-width: 520px; line-height: 1.65; margin-bottom: 48px; }
+
+/* FEATURE GRID */
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 0.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+.feature-card {
+  background: var(--navy-3); padding: 28px;
+  transition: background 0.2s;
+  position: relative; overflow: hidden;
+}
+.feature-card:hover { background: var(--navy-4); }
+.feature-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: transparent; transition: background 0.3s;
+}
+.feature-card:hover::before { background: var(--amber); }
+.feature-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; font-size: 18px;
+}
+.feature-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.feature-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+.feature-bullets { list-style: none; }
+.feature-bullets li { font-size: 12px; color: var(--text-muted); padding: 3px 0; display: flex; gap: 8px; }
+.feature-bullets li::before { content: '—'; color: var(--border); flex-shrink: 0; }
+
+/* DEVICES SECTION */
+.devices-section { background: var(--navy-2); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); padding: 80px 5%; }
+.devices-layout { display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: start; }
+.desktop-frame {
+  background: #1A1A1A; border-radius: 12px 12px 0 0; padding: 10px 10px 0;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+}
+.desktop-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.d-dot { width: 10px; height: 10px; border-radius: 50%; }
+.desktop-screen { background: var(--navy-2); border-radius: 4px; overflow: hidden; }
+.ds-header { background: var(--navy); border-bottom: 0.5px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+.ds-logo { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--amber); }
+.ds-nav { display: flex; gap: 18px; }
+.ds-nav span { font-size: 11px; color: var(--text-muted); cursor: pointer; transition: color 0.2s; }
+.ds-nav span.active { color: var(--amber); border-bottom: 1.5px solid var(--amber); padding-bottom: 2px; }
+.ds-nav span:hover { color: var(--text-secondary); }
+.ds-body { padding: 14px; }
+.ds-employer-row { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 12px; }
+.ds-employer-row span { color: var(--text-muted); font-weight: 400; }
+.ds-metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 12px; }
+.ds-met { background: var(--navy-4); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.ds-met-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--text-primary); }
+.ds-met-val.amber { color: var(--amber); }
+.ds-met-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.ds-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ds-card { background: var(--navy-3); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.ds-card-title { font-size: 10px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+.ds-msg { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 0.5px solid var(--border); }
+.ds-msg:last-child { border-bottom: none; }
+.ds-msg-name { font-size: 10px; color: var(--text-primary); }
+.ds-msg-sub { font-size: 9px; color: var(--text-muted); }
+.badge { font-size: 9px; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+.badge-g { background: var(--teal-dim); color: var(--teal-light); border: 0.5px solid var(--teal-border); }
+.badge-a { background: var(--amber-dim); color: var(--amber); border: 0.5px solid var(--amber-border); }
+.badge-r { background: var(--red-dim); color: var(--red); border: 0.5px solid #3A1515; }
+.badge-m { background: var(--navy-4); color: var(--text-muted); border: 0.5px solid var(--border); }
+.ds-shift { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 0.5px solid var(--border); }
+.ds-shift:last-child { border-bottom: none; }
+.ds-shift-name { font-size: 10px; color: var(--text-primary); }
+.ds-bc-row { background: var(--teal-dim); border: 0.5px solid var(--teal-border); border-radius: 6px; padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.ds-bc-text { font-size: 10px; color: var(--teal-light); }
+.ds-bc-btn { background: var(--amber); color: var(--navy); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 9px; padding: 4px 10px; border-radius: 4px; border: none; cursor: pointer; }
+.ds-deal-card { background: var(--navy-3); border: 0.5px solid var(--amber-border); border-radius: 8px; padding: 10px 12px; }
+.ds-deal-nets { display: flex; gap: 6px; margin-bottom: 6px; }
+.net-pill { font-size: 9px; padding: 3px 8px; border-radius: 999px; display: flex; align-items: center; gap: 4px; }
+.np-w { background: var(--teal-dim); color: var(--teal-light); border: 0.5px solid var(--teal-border); }
+.np-c { background: var(--amber-dim); color: var(--amber); border: 0.5px solid var(--amber-border); }
+.ds-deal-title { font-size: 12px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+.ds-deal-sub { font-size: 9px; color: var(--text-muted); line-height: 1.4; margin-bottom: 7px; }
+.ds-deal-push { background: var(--amber-dim); border: 0.5px solid var(--amber-border); border-radius: 6px; padding: 7px 9px; display: flex; align-items: center; justify-content: space-between; }
+.ds-deal-push-text { font-size: 10px; color: var(--amber); }
+.ds-bars { display: flex; align-items: flex-end; gap: 5px; height: 44px; margin-top: 6px; }
+.ds-bar-col { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.ds-bar { width: 100%; border-radius: 2px 2px 0 0; }
+.ds-bar-lbl { font-size: 8px; color: var(--text-muted); }
+.ds-footer { background: var(--navy); border-top: 0.5px solid var(--border); padding: 8px 14px; display: flex; gap: 24px; }
+.ds-ft { display: flex; align-items: center; gap: 5px; font-size: 10px; color: var(--text-muted); }
+.ds-ft.active { color: var(--amber); }
+.desktop-base { background: #222; height: 12px; border-radius: 0 0 8px 8px; }
+.desktop-foot { background: #1A1A1A; height: 5px; border-radius: 0 0 14px 14px; width: 55%; margin: 0 auto; }
+
+/* PHONE */
+.phone-col { display: flex; flex-direction: column; gap: 16px; }
+.phone-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.phone-device { background: #0A0A0A; border-radius: 34px; padding: 10px 6px; border: 0.5px solid #222; max-width: 220px; margin: 0 auto; }
+.phone-notch { width: 60px; height: 12px; background: #0A0A0A; border-radius: 0 0 10px 10px; margin: 0 auto 5px; }
+.phone-screen { background: var(--navy-2); border-radius: 24px; overflow: hidden; }
+.ph-status { background: var(--navy); padding: 6px 12px 5px; display: flex; justify-content: space-between; border-bottom: 0.5px solid var(--border); }
+.ph-status-txt { font-size: 10px; color: var(--text-primary); }
+.ph-tabs { display: flex; border-bottom: 0.5px solid var(--border); }
+.ph-tab-t { flex: 1; text-align: center; font-size: 10px; padding: 7px 2px; color: var(--text-muted); }
+.ph-tab-t.active { color: var(--amber); border-bottom: 2px solid var(--amber); }
+.ph-body { padding: 12px 10px; }
+.ph-company { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 2px; }
+.ph-company-sub { font-size: 9px; color: var(--text-muted); margin-bottom: 10px; }
+.ph-filter-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+.ph-pill { font-size: 8px; padding: 3px 9px; border-radius: 999px; border: 0.5px solid var(--border); color: var(--text-muted); }
+.ph-pill.active { background: var(--teal-dim); color: var(--teal-light); border-color: var(--teal-border); }
+.ph-compose { background: var(--navy-4); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ph-compose-text { font-size: 9px; color: var(--text-muted); }
+.ph-compose-btn { width: 24px; height: 24px; border-radius: 50%; background: var(--amber); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ph-msg-card { background: var(--navy-4); border: 0.5px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 7px; }
+.ph-msg-header { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.ph-avatar { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 600; flex-shrink: 0; }
+.ph-msg-name { font-size: 11px; font-weight: 500; color: var(--text-primary); }
+.ph-msg-time { font-size: 9px; color: var(--text-muted); margin-left: auto; }
+.ph-msg-body { font-size: 9px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px; }
+.ph-msg-meta { font-size: 8px; color: var(--text-muted); margin-bottom: 5px; }
+.ph-msg-footer { display: flex; gap: 5px; flex-wrap: wrap; }
+.ph-badge { font-size: 8px; padding: 2px 6px; border-radius: 3px; }
+.ph-tabbar { background: var(--navy); border-top: 0.5px solid var(--border); padding: 6px 0 4px; display: flex; }
+.ph-tab { flex: 1; text-align: center; }
+.ph-tab svg { width: 16px; height: 16px; stroke: var(--text-muted); fill: none; stroke-width: 1.5; display: block; margin: 0 auto 2px; }
+.ph-tab.active svg { stroke: var(--amber); }
+.ph-tab-lbl { font-size: 7px; color: var(--text-muted); }
+.ph-tab.active .ph-tab-lbl { color: var(--amber); }
+.phone-home-btn { width: 44px; height: 4px; background: #2A2A2A; border-radius: 2px; margin: 7px auto 0; }
+
+/* LIVE DEAL SECTION */
+.deal-section { background: var(--navy); border-top: 0.5px solid var(--border); }
+.deal-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.deal-console {
+  background: var(--navy-3); border: 0.5px solid var(--amber-border);
+  border-radius: 12px; overflow: hidden;
+}
+.deal-console-header { background: var(--amber-dim); border-bottom: 0.5px solid var(--amber-border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+.deal-console-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--amber); }
+.live-dot { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--teal-light); }
+.live-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); animation: pulse 2s infinite; display: block; }
+.deal-console-body { padding: 16px; }
+.dc-row { margin-bottom: 14px; }
+.dc-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
+.dc-select {
+  width: 100%; background: var(--navy-4); border: 0.5px solid var(--border);
+  color: var(--text-primary); font-family: 'DM Sans', sans-serif; font-size: 13px;
+  padding: 8px 12px; border-radius: 6px; outline: none; cursor: pointer;
+  transition: border-color 0.2s;
+}
+.dc-select:hover, .dc-select:focus { border-color: var(--amber); }
+.dc-network-pills { display: flex; gap: 8px; }
+.dc-net-pill {
+  flex: 1; padding: 8px; border-radius: 6px; text-align: center;
+  font-size: 11px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  border: 0.5px solid transparent;
+}
+.dc-net-pill.workers { background: var(--teal-dim); color: var(--teal-light); border-color: var(--teal-border); }
+.dc-net-pill.consumers { background: var(--amber-dim); color: var(--amber); border-color: var(--amber-border); }
+.dc-send-btn {
+  width: 100%; background: var(--amber); color: var(--navy);
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px;
+  padding: 12px; border-radius: 8px; border: none; cursor: pointer;
+  transition: all 0.2s; margin-top: 4px;
+}
+.dc-send-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.dc-send-btn:disabled { background: var(--navy-4); color: var(--text-muted); transform: none; cursor: default; }
+.dc-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
+.dc-stat { background: var(--navy-4); border-radius: 6px; padding: 10px; text-align: center; }
+.dc-stat-val { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--teal-light); }
+.dc-stat-lbl { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.dc-log { margin-top: 12px; border-top: 0.5px solid var(--border); padding-top: 10px; }
+.dc-log-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); padding: 3px 0; }
+.dc-log-row.ok { color: var(--teal-light); }
+.dc-progress { height: 3px; background: var(--border); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.dc-progress-fill { height: 100%; background: var(--teal-light); border-radius: 2px; width: 0; transition: width 1.5s ease; }
+
+/* PRICING */
+.pricing-section { border-top: 0.5px solid var(--border); }
+.pricing-card {
+  background: var(--navy-3); border: 0.5px solid var(--border);
+  border-radius: 16px; padding: 48px; max-width: 800px; margin: 0 auto;
+  position: relative; overflow: hidden;
+}
+.pricing-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+}
+.pricing-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 40px; }
+.pricing-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.pricing-sub { font-size: 15px; color: var(--text-secondary); }
+.pricing-amount { text-align: right; }
+.pricing-big { font-family: 'Syne', sans-serif; font-size: 56px; font-weight: 800; color: var(--amber); line-height: 1; }
+.pricing-per { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+.pricing-features { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 36px; }
+.pf-item { display: flex; align-items: flex-start; gap: 10px; }
+.pf-check { width: 20px; height: 20px; border-radius: 50%; background: var(--teal-dim); border: 0.5px solid var(--teal-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.pf-check svg { width: 10px; height: 10px; stroke: var(--teal-light); fill: none; stroke-width: 2.5; }
+.pf-text { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+.pricing-cta { display: flex; gap: 12px; }
+.pricing-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+.ptag { font-size: 12px; padding: 4px 12px; border-radius: 999px; background: var(--teal-dim); color: var(--teal-light); border: 0.5px solid var(--teal-border); }
+
+/* FOOTER */
+footer { border-top: 0.5px solid var(--border); padding: 32px 5%; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: var(--amber); }
+.footer-text { font-size: 12px; color: var(--text-muted); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-price { display: none; }
+  .hero h1 { font-size: 44px; }
+  .metrics-strip { grid-template-columns: repeat(2,1fr); }
+  .metric-item:nth-child(2) { border-right: none; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .devices-layout { grid-template-columns: 1fr; }
+  .deal-layout { grid-template-columns: 1fr; }
+  .pricing-top { flex-direction: column; gap: 20px; }
+  .pricing-amount { text-align: left; }
+  .pricing-features { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr; }
+  .metrics-strip { grid-template-columns: 1fr 1fr; }
+  .pricing-cta { flex-direction: column; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">HAVN</div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#platform">Platform</a>
+    <a href="#live-deal">Live Deal</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <button class="nav-cta">Book a demo</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-eyebrow-dot"></span> Now available Australia &amp; United States</div>
+    <h1>Your workforce.<br><span>Your advantage.</span></h1>
+    <p class="hero-sub">One platform that connects payroll, communications, shift management, and retail deals — for every employer, at any scale.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Get started — $1.83/worker/wk</button>
+      <button class="btn-ghost" onclick="document.getElementById('platform').scrollIntoView({behavior:'smooth'})">See the platform</button>
+    </div>
+  </div>
+  <div class="hero-price">
+    <div class="hero-price-amt">$1.83</div>
+    <div class="hero-price-label">per employee · per week</div>
+    <div class="hero-price-note">Same price for 5 or 50,000 workers</div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics-strip">
+  <div class="metric-item"><div class="metric-val amber">$1.83</div><div class="metric-label">Per worker per week — all features included</div></div>
+  <div class="metric-item"><div class="metric-val teal">$25+</div><div class="metric-label">Average weekly savings returned to each worker</div></div>
+  <div class="metric-item"><div class="metric-val">9,000+</div><div class="metric-label">Labour hire firms in Australia without workforce software</div></div>
+  <div class="metric-item"><div class="metric-val">$0</div><div class="metric-label">Cost to the worker — fully employer funded</div></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-eyebrow">Everything included</div>
+  <h2 class="section-title">One platform.<br>Every feature.</h2>
+  <p class="section-sub">No tiers, no upsells. Every employer gets access to the full feature set from day one.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#0D2318">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2ECC8A" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+      </div>
+      <div class="feature-title">Broadcast messaging</div>
+      <div class="feature-body">Push to your entire workforce instantly — by venue, role, or individual. Track delivery, opens and acknowledgements in real time.</div>
+      <ul class="feature-bullets">
+        <li>All staff or targeted groups</li>
+        <li>Delivery and read receipts</li>
+        <li>Urgent shift alerts with live responses</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#1A1E2A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="feature-title">Shift marketplace</div>
+      <div class="feature-body">Workers post shifts they can't cover. Available staff pick them up instantly. Fill gaps without agency costs.</div>
+      <ul class="feature-bullets">
+        <li>Internal shift swapping</li>
+        <li>Extra shifts board for eager workers</li>
+        <li>Full audit trail of all changes</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#2A1A05">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8A020" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="feature-title">Performance analytics</div>
+      <div class="feature-body">Sales performance by individual and venue. Absenteeism tracking. Engagement scores. Everything visible the moment you open the dashboard.</div>
+      <ul class="feature-bullets">
+        <li>Venue-by-venue breakdown</li>
+        <li>Absenteeism and patterns</li>
+        <li>Real-time dashboard</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#0D2318">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2ECC8A" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      </div>
+      <div class="feature-title">HAVN wallet and wage advance</div>
+      <div class="feature-body">A payroll-linked Visa card for every worker. Access pay between paydays at no interest. Repaid automatically on payday.</div>
+      <ul class="feature-bullets">
+        <li>Tap to pay with auto discounts</li>
+        <li>No interest wage advance</li>
+        <li>Zero risk — fully payroll-linked</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#2A0D0D">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8A020" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <div class="feature-title">Internal staff discounts</div>
+      <div class="feature-body">A private discount portal exclusively for your workforce. Staff meals, uniforms, internal perks — not visible to the public network.</div>
+      <ul class="feature-bullets">
+        <li>Employer-set exclusive offers</li>
+        <li>Staff-only, fully private</li>
+        <li>Activates on the HAVN card</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon" style="background:#1A1A2A">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="feature-title">Union integration</div>
+      <div class="feature-body">Union delegates communicate directly with members inside the same app. EBA updates, meeting notices, member benefits — all in one place.</div>
+      <ul class="feature-bullets">
+        <li>Delegate messaging inside HAVN</li>
+        <li>EBA and bargaining updates</li>
+        <li>Reduces industrial friction</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<div class="devices-section" id="platform">
+  <div class="section-eyebrow">The platform</div>
+  <h2 class="section-title" style="margin-bottom:8px">Desktop for managers.<br>Mobile for workers.</h2>
+  <p class="section-sub">The same ecosystem, two interfaces. Employers run everything from a desktop dashboard. Workers have everything in their pocket.</p>
+  <div class="devices-layout">
+    <div>
+      <div class="desktop-frame">
+        <div class="desktop-bar">
+          <div class="d-dot" style="background:#E24B4A"></div>
+          <div class="d-dot" style="background:#EF9F27"></div>
+          <div class="d-dot" style="background:#639922"></div>
+        </div>
+        <div class="desktop-screen">
+          <div class="ds-header">
+            <div class="ds-logo">HAVN</div>
+            <div class="ds-nav">
+              <span class="active">Dashboard</span>
+              <span>Workforce</span>
+              <span>Shifts</span>
+              <span>Broadcast</span>
+              <span>Analytics</span>
+            </div>
+          </div>
+          <div class="ds-body">
+            <div class="ds-employer-row">Merivale Group <span>· Sarah Mitchell · General Manager · 6,240 workers</span></div>
+            <div class="ds-metrics">
+              <div class="ds-met"><div class="ds-met-val">6,240</div><div class="ds-met-lbl">Total workers</div></div>
+              <div class="ds-met"><div class="ds-met-val">94%</div><div class="ds-met-lbl">HAVN active</div></div>
+              <div class="ds-met"><div class="ds-met-val">34</div><div class="ds-met-lbl">Open shifts</div></div>
+              <div class="ds-met"><div class="ds-met-val amber">$1.83</div><div class="ds-met-lbl">Per worker/wk</div></div>
+            </div>
+            <div class="ds-cards">
+              <div class="ds-card">
+                <div class="ds-card-title">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8A020" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/><path d="M2 2l20 20"/></svg>
+                  Broadcast
+                </div>
+                <div class="ds-msg">
+                  <div><div class="ds-msg-name">All staff · 6,240</div><div class="ds-msg-sub">HAVN Perks now active</div></div>
+                  <span class="badge badge-g">Delivered</span>
+                </div>
+                <div class="ds-msg">
+                  <div><div class="ds-msg-name">The Ivy · 84 staff</div><div class="ds-msg-sub">Covers needed 5:30pm</div></div>
+                  <span class="badge badge-r">Urgent</span>
+                </div>
+                <div class="ds-bc-row">
+                  <span class="ds-bc-text">Push new message to all staff</span>
+                  <button class="ds-bc-btn">Send</button>
+                </div>
+              </div>
+              <div class="ds-card">
+                <div class="ds-card-title">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#7F77DD" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  Shift marketplace
+                </div>
+                <div class="ds-shift"><span class="ds-shift-name">Tom B. · Bar · Fri 6pm</span><span class="badge badge-a">Open</span></div>
+                <div class="ds-shift"><span class="ds-shift-name">Lisa K. · Floor · Sat 8pm</span><span class="badge badge-a">Open</span></div>
+                <div class="ds-shift"><span class="ds-shift-name">James R. · Kitchen · Sun</span><span class="badge badge-g">Filled</span></div>
+                <div class="ds-shift"><span class="ds-shift-name">Extra shifts · 12 staff available</span><span class="badge badge-g">Available</span></div>
+              </div>
+              <div class="ds-card">
+                <div class="ds-card-title">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2ECC8A" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                  Performance
+                </div>
+                <div class="ds-bars">
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:22px;background:#1A4030"></div><div class="ds-bar-lbl">M</div></div>
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:32px;background:#1D9E75"></div><div class="ds-bar-lbl">T</div></div>
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:18px;background:#1A4030"></div><div class="ds-bar-lbl">W</div></div>
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:36px;background:#1D9E75"></div><div class="ds-bar-lbl">T</div></div>
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:44px;background:#E8A020"></div><div class="ds-bar-lbl">F</div></div>
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:40px;background:#E8A020"></div><div class="ds-bar-lbl">S</div></div>
+                  <div class="ds-bar-col"><div class="ds-bar" style="height:14px;background:#1A4030"></div><div class="ds-bar-lbl">S</div></div>
+                </div>
+                <div style="font-size:9px;color:var(--text-muted);margin-top:4px">Absenteeism: <span style="color:var(--teal-light)">2.1%</span> this week · avg 4.8%</div>
+              </div>
+              <div class="ds-deal-card">
+                <div class="ds-card-title">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E8A020" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                  Live deal
+                </div>
+                <div class="ds-deal-nets">
+                  <span class="net-pill np-w">Your 6,240 workers</span>
+                  <span class="net-pill np-c">+ Full HAVN network</span>
+                </div>
+                <div class="ds-deal-title">Push to workers + all HAVN consumers</div>
+                <div class="ds-deal-sub">Geo-targeted, verified, real time. Your workforce and the wider consumer network simultaneously.</div>
+                <div class="ds-deal-push">
+                  <span class="ds-deal-push-text">Quiet arvo — fill the floor</span>
+                  <button class="ds-bc-btn" onclick="triggerDeal()">Push deal</button>
+                </div>
+                <div style="font-size:9px;color:var(--text-muted);margin-top:6px" id="deal-stat">Last deal: <span style="color:var(--teal-light)">2,340 redeemed</span> · <span style="color:var(--teal-light)">$18,200</span> in-venue spend</div>
+              </div>
+            </div>
+          </div>
+          <div class="ds-footer">
+            <div class="ds-ft active">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              Dashboard
+            </div>
+            <div class="ds-ft">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Workforce
+            </div>
+            <div class="ds-ft">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              Alerts <span style="background:var(--red);color:#fff;border-radius:3px;padding:0 4px;font-size:8px;margin-left:3px">3</span>
+            </div>
+            <div class="ds-ft">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg>
+              Settings
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="desktop-base"></div>
+      <div class="desktop-foot"></div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-label">Worker's iPhone</div>
+      <div class="phone-device">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ph-status">
+            <span class="ph-status-txt">9:41</span>
+            <span class="ph-status-txt" style="color:var(--amber);font-weight:600">HAVN</span>
+            <span class="ph-status-txt">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            </span>
+          </div>
+          <div class="ph-tabs">
+            <div class="ph-tab-t active">Employer</div>
+            <div class="ph-tab-t">Union</div>
+            <div class="ph-tab-t">My alerts</div>
+          </div>
+          <div class="ph-body">
+            <div class="ph-company">Merivale Group</div>
+            <div class="ph-company-sub">6,240 workers · Sarah Mitchell · General Manager</div>
+            <div class="ph-filter-row">
+              <span class="ph-pill active">All staff (6,240)</span>
+              <span class="ph-pill">By venue</span>
+              <span class="ph-pill">Individual</span>
+              <span class="ph-pill">By role</span>
+            </div>
+            <div class="ph-compose">
+              <span class="ph-compose-text">Write message — push to all workers instantly...</span>
+              <div class="ph-compose-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              </div>
+            </div>
+            <div class="ph-msg-card">
+              <div class="ph-msg-header">
+                <div class="ph-avatar" style="background:var(--teal-dim);color:var(--teal-light)">SM</div>
+                <div class="ph-msg-name">Sarah Mitchell</div>
+                <div class="ph-msg-time">9:14 AM</div>
+              </div>
+              <span class="ph-badge badge-g" style="margin-bottom:6px;display:inline-block">All staff · 6,240</span>
+              <div class="ph-msg-body">HAVN Perks are now active on your card. You will save automatically at Woolworths, Shell, and all Merivale venues. No action needed.</div>
+              <div class="ph-msg-meta">Delivered 6,240 · Opened 4,891</div>
+              <div class="ph-msg-footer">
+                <span class="ph-badge badge-g">Acknowledged 2,341</span>
+              </div>
+            </div>
+            <div class="ph-msg-card">
+              <div class="ph-msg-header">
+                <div class="ph-avatar" style="background:var(--red-dim);color:var(--red)">JL</div>
+                <div class="ph-msg-name">James Lee · The Ivy</div>
+                <div class="ph-msg-time">Yesterday</div>
+              </div>
+              <span class="ph-badge badge-r" style="margin-bottom:6px;display:inline-block">Urgent · 84 staff</span>
+              <div class="ph-msg-body">Tonight expanded to 320 covers. All available front-of-house confirm availability for 5:30pm start.</div>
+              <div class="ph-msg-footer">
+                <span class="ph-badge badge-g">Available: 34</span>
+                <span class="ph-badge badge-m">Unavailable: 12</span>
+                <span class="ph-badge badge-a">No response: 38</span>
+              </div>
+            </div>
+          </div>
+          <div class="ph-tabbar">
+            <div class="ph-tab">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              <div class="ph-tab-lbl">Home</div>
+            </div>
+            <div class="ph-tab">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <div class="ph-tab-lbl">Pay</div>
+            </div>
+            <div class="ph-tab">
+              <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <div class="ph-tab-lbl">Offers</div>
+            </div>
+            <div class="ph-tab">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <div class="ph-tab-lbl">Activity</div>
+            </div>
+            <div class="ph-tab active">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <div class="ph-tab-lbl">Broadcast</div>
+            </div>
+            <div class="ph-tab">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <div class="ph-tab-lbl">Messages</div>
+            </div>
+            <div class="ph-tab">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <div class="ph-tab-lbl">Profile</div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-home-btn"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE DEAL -->
+<section class="deal-section" id="live-deal">
+  <div class="section-eyebrow">The retail engine</div>
+  <h2 class="section-title">Push a deal.<br>Fill the floor.</h2>
+  <p class="section-sub">One button reaches your entire workforce and every HAVN consumer in range of your venue — simultaneously, in real time.</p>
+  <div class="deal-layout">
+    <div class="deal-console">
+      <div class="deal-console-header">
+        <div class="deal-console-title">Live deal broadcaster</div>
+        <div class="live-dot">Ready</div>
+      </div>
+      <div class="deal-console-body">
+        <div class="dc-row">
+          <div class="dc-label">Venue</div>
+          <select class="dc-select" id="dc-venue">
+            <option>GYG — All locations (15,000 workers)</option>
+            <option>Merivale — The Ivy (84 workers)</option>
+            <option>Merivale — All venues (6,240 workers)</option>
+            <option>WorkPac — Eastern Seaboard (9,400 workers)</option>
+          </select>
+        </div>
+        <div class="dc-row">
+          <div class="dc-label">Offer type</div>
+          <select class="dc-select" id="dc-type">
+            <option value="food">Food and beverage deal</option>
+            <option value="fuel">Fuel discount</option>
+            <option value="retail">Retail offer</option>
+          </select>
+        </div>
+        <div class="dc-row">
+          <div class="dc-label">Valid for</div>
+          <select class="dc-select" id="dc-dur">
+            <option>Next 2 hours</option>
+            <option>Today only</option>
+            <option>This week</option>
+          </select>
+        </div>
+        <div class="dc-row">
+          <div class="dc-label">Push to</div>
+          <div class="dc-network-pills">
+            <div class="dc-net-pill workers">Your 6,240 workers</div>
+            <div class="dc-net-pill consumers">+ Full HAVN consumer network</div>
+          </div>
+        </div>
+        <button class="dc-send-btn" id="dc-send" onclick="runDeal()">Push deal now</button>
+        <div class="dc-stats">
+          <div class="dc-stat"><div class="dc-stat-val" id="dc-sent">—</div><div class="dc-stat-lbl">Sent</div></div>
+          <div class="dc-stat"><div class="dc-stat-val" id="dc-opened">—</div><div class="dc-stat-lbl">Opened</div></div>
+          <div class="dc-stat"><div class="dc-stat-val" id="dc-redeemed">—</div><div class="dc-stat-lbl">Redeemed</div></div>
+        </div>
+        <div class="dc-progress"><div class="dc-progress-fill" id="dc-prog"></div></div>
+        <div class="dc-log" id="dc-log"></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;margin-bottom:16px;letter-spacing:-0.5px">Your workers are also your customers</h3>
+      <p style="color:var(--text-secondary);font-size:15px;line-height:1.7;margin-bottom:24px">Most retailers treat their workforce and their customer base as two completely separate things. HAVN collapses that distinction. Every worker on the platform is a verified, payroll-linked member of the HAVN consumer network.</p>
+      <p style="color:var(--text-secondary);font-size:15px;line-height:1.7;margin-bottom:32px">When you push a deal, it reaches both simultaneously — your staff who know your brand, and HAVN members nearby who are ready to spend. One tap. Two audiences.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div style="background:var(--teal-dim);border:0.5px solid var(--teal-border);border-radius:8px;padding:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--teal-light)">78%</div>
+          <div style="font-size:12px;color:var(--teal-border);color:#2ECC8A;opacity:0.7;margin-top:4px">Average notification open rate</div>
+        </div>
+        <div style="background:var(--amber-dim);border:0.5px solid var(--amber-border);border-radius:8px;padding:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--amber)">31%</div>
+          <div style="font-size:12px;color:var(--amber);opacity:0.7;margin-top:4px">Average deal redemption rate</div>
+        </div>
+        <div style="background:var(--navy-4);border:0.5px solid var(--border);border-radius:8px;padding:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text-primary)">&lt;1s</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Delivery time to entire network</div>
+        </div>
+        <div style="background:var(--navy-4);border:0.5px solid var(--border);border-radius:8px;padding:16px">
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--text-primary)">$0</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Additional cost to push a deal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-eyebrow">Simple pricing</div>
+  <h2 class="section-title" style="margin-bottom:48px">Everything. One price.</h2>
+  <div class="pricing-card">
+    <div class="pricing-top">
+      <div>
+        <div class="pricing-title">HAVN Employer Platform</div>
+        <div class="pricing-sub">Every feature included. No lock-in. Works for 5 workers or 50,000.</div>
+      </div>
+      <div class="pricing-amount">
+        <div class="pricing-big">$1.83</div>
+        <div class="pricing-per">per employee · per week</div>
+        <div class="pricing-per" style="margin-top:2px;font-size:11px">= $95.16 per worker per year</div>
+      </div>
+    </div>
+    <div class="pricing-features">
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Broadcast messaging — all staff, by venue or individual</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Shift marketplace and extra shifts board</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Performance analytics and absenteeism tracking</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">HAVN wallet, Visa card and wage advance — free to workers</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Internal staff-only discount portal</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Live deal push to workers + full HAVN consumer network</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Union delegate communications integration</div></div>
+      <div class="pf-item"><div class="pf-check"><svg viewBox="0 0 12 12"><polyline points="2 6 5 9 10 3"/></svg></div><div class="pf-text">Payroll notices and workforce directory</div></div>
+    </div>
+    <div class="pricing-cta">
+      <button class="btn-primary">Get started today</button>
+      <button class="btn-ghost">Book a demo</button>
+    </div>
+    <div class="pricing-tags">
+      <span class="ptag">No lock-in contracts</span>
+      <span class="ptag">Free to workers</span>
+      <span class="ptag">Live in days</span>
+      <span class="ptag">Australia and United States</span>
+      <span class="ptag">5 to 50,000 workers</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">HAVN</div>
+  <div class="footer-text">Workforce platform · Australia and United States · havn.co</div>
+  <div class="footer-text">© 2026 HAVN</div>
+</footer>
+
+<script>
+function runDeal() {
+  var btn = document.getElementById('dc-send');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var venue = document.getElementById('dc-venue').value;
+  var m = venue.match(/\(([0-9,]+)/);
+  var wc = m ? parseInt(m[1].replace(',','')) : 6240;
+  var opened = Math.round(wc * 0.78);
+  var redeemed = Math.round(wc * 0.31);
+  var log = document.getElementById('dc-log');
+  log.innerHTML = '';
+  var logs = [
+    {t:400, msg:'Queuing delivery to ' + wc.toLocaleString() + ' workers...', ok:false},
+    {t:900, msg:'Push notifications dispatched', ok:true},
+    {t:1600, msg:opened.toLocaleString() + ' workers opened the notification', ok:true},
+    {t:2600, msg:redeemed.toLocaleString() + ' workers tapped to activate', ok:true},
+  ];
+  logs.forEach(function(l) {
+    setTimeout(function() {
+      var row = document.createElement('div');
+      row.className = 'dc-log-row' + (l.ok ? ' ok' : '');
+      var now = new Date();
+      row.innerHTML = '<span>' + l.msg + '</span><span>' + now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0') + '</span>';
+      log.appendChild(row);
+    }, l.t);
+  });
+  var steps = 40; var step = 0;
+  var timer = setInterval(function() {
+    step++;
+    var p = step/steps;
+    var ease = 1 - Math.pow(1-p, 3);
+    document.getElementById('dc-sent').textContent = Math.round(wc*ease).toLocaleString();
+    document.getElementById('dc-opened').textContent = Math.round(opened*ease).toLocaleString();
+    document.getElementById('dc-redeemed').textContent = Math.round(redeemed*ease).toLocaleString();
+    document.getElementById('dc-prog').style.width = Math.round(ease*100) + '%';
+    if(step >= steps) { clearInterval(timer); btn.disabled=false; btn.textContent='Push another deal'; }
+  }, 2400/steps);
+}
+function triggerDeal() {
+  document.getElementById('live-deal').scrollIntoView({behavior:'smooth'});
+  setTimeout(runDeal, 600);
+}
+</script>
+</body>
+</html>
